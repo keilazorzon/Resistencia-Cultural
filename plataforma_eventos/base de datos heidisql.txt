@@ -1,0 +1,119 @@
+sql:-- --------------------------------------------------------
+-- Host:                         127.0.0.1
+-- Versión del servidor:         10.4.32-MariaDB - mariadb.org binary distribution
+-- SO del servidor:              Win64
+-- HeidiSQL Versión:             12.12.0.7122
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Volcando estructura de base de datos para plataforma_eventos
+CREATE DATABASE IF NOT EXISTS `plataforma_eventos` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+USE `plataforma_eventos`;
+
+-- Volcando estructura para tabla plataforma_eventos.asistencias
+CREATE TABLE IF NOT EXISTS `asistencias` (
+  `id_asistencia` int(11) NOT NULL AUTO_INCREMENT,
+  `id_ticket` int(11) NOT NULL,
+  `id_organizador` int(11) NOT NULL,
+  `fecha_hora` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_asistencia`),
+  UNIQUE KEY `id_ticket` (`id_ticket`),
+  KEY `id_organizador` (`id_organizador`),
+  CONSTRAINT `asistencias_ibfk_1` FOREIGN KEY (`id_ticket`) REFERENCES `tickets` (`id_ticket`),
+  CONSTRAINT `asistencias_ibfk_2` FOREIGN KEY (`id_organizador`) REFERENCES `usuarios` (`id_usuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla plataforma_eventos.asistencias: ~0 rows (aproximadamente)
+
+-- Volcando estructura para tabla plataforma_eventos.eventos
+CREATE TABLE IF NOT EXISTS `eventos` (
+  `id_evento` int(11) NOT NULL AUTO_INCREMENT,
+  `titulo` varchar(150) NOT NULL,
+  `descripcion` text DEFAULT NULL,
+  `categoria` varchar(80) DEFAULT NULL,
+  `fecha` date NOT NULL,
+  `hora` time NOT NULL,
+  `ubicacion` varchar(200) NOT NULL,
+  `cupo_maximo` int(11) NOT NULL,
+  `cupos_disponibles` int(11) NOT NULL,
+  `imagen` varchar(255) DEFAULT NULL,
+  `estado` enum('publicado','cancelado','finalizado') NOT NULL DEFAULT 'publicado',
+  `id_organizador` int(11) NOT NULL,
+  `fecha_creacion` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_evento`),
+  KEY `id_organizador` (`id_organizador`),
+  CONSTRAINT `eventos_ibfk_1` FOREIGN KEY (`id_organizador`) REFERENCES `usuarios` (`id_usuario`),
+  CONSTRAINT `CONSTRAINT_1` CHECK (`cupo_maximo` >= 0),
+  CONSTRAINT `CONSTRAINT_2` CHECK (`cupos_disponibles` >= 0),
+  CONSTRAINT `CONSTRAINT_3` CHECK (`cupos_disponibles` <= `cupo_maximo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla plataforma_eventos.eventos: ~0 rows (aproximadamente)
+
+-- Volcando estructura para tabla plataforma_eventos.reservas
+CREATE TABLE IF NOT EXISTS `reservas` (
+  `id_reserva` int(11) NOT NULL AUTO_INCREMENT,
+  `id_usuario` int(11) NOT NULL,
+  `id_evento` int(11) NOT NULL,
+  `cantidad` int(11) NOT NULL,
+  `fecha_reserva` timestamp NOT NULL DEFAULT current_timestamp(),
+  `estado` enum('confirmada','cancelada') NOT NULL DEFAULT 'confirmada',
+  PRIMARY KEY (`id_reserva`),
+  UNIQUE KEY `id_usuario` (`id_usuario`,`id_evento`),
+  KEY `id_evento` (`id_evento`),
+  CONSTRAINT `reservas_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`),
+  CONSTRAINT `reservas_ibfk_2` FOREIGN KEY (`id_evento`) REFERENCES `eventos` (`id_evento`),
+  CONSTRAINT `CONSTRAINT_1` CHECK (`cantidad` between 1 and 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla plataforma_eventos.reservas: ~0 rows (aproximadamente)
+
+-- Volcando estructura para tabla plataforma_eventos.tickets
+CREATE TABLE IF NOT EXISTS `tickets` (
+  `id_ticket` int(11) NOT NULL AUTO_INCREMENT,
+  `id_reserva` int(11) NOT NULL,
+  `codigo` varchar(64) NOT NULL,
+  `estado` enum('vigente','utilizado','cancelado') NOT NULL DEFAULT 'vigente',
+  `fecha_emision` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_ticket`),
+  UNIQUE KEY `codigo` (`codigo`),
+  KEY `id_reserva` (`id_reserva`),
+  CONSTRAINT `tickets_ibfk_1` FOREIGN KEY (`id_reserva`) REFERENCES `reservas` (`id_reserva`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla plataforma_eventos.tickets: ~0 rows (aproximadamente)
+
+-- Volcando estructura para tabla plataforma_eventos.usuarios
+CREATE TABLE IF NOT EXISTS `usuarios` (
+  `id_usuario` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(60) NOT NULL,
+  `apellido` varchar(60) NOT NULL,
+  `correo` varchar(120) NOT NULL,
+  `contrasena` varchar(255) NOT NULL,
+  `rol` enum('asistente','organizador','admin') NOT NULL DEFAULT 'asistente',
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp(),
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id_usuario`),
+  UNIQUE KEY `correo` (`correo`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla plataforma_eventos.usuarios: ~3 rows (aproximadamente)
+INSERT INTO `usuarios` (`id_usuario`, `nombre`, `apellido`, `correo`, `contrasena`, `rol`, `fecha_registro`, `activo`) VALUES
+	(1, 'Keila', 'Zorzon', 'keilazorzon@gmail.com', '$2y$10$35gme3yKRLZdEtH1lBz73eguLnLO4FAkCUw1zj9QpCges5MPFr0vO', 'asistente', '2026-11-30 21:45:24', 1),
+	(3, 'brianna', 'sandoval', 'briannasandoval@gmail.com', '$2y$10$mPghycjE7vFFfDdZPVMwFO/GdtACMfS0sc4czTZX2Hw0/QNHVc.42', 'asistente', '2026-12-01 07:37:03', 1),
+	(5, 'admin', 'uwu', 'admin@gmail.com', '$2y$10$0bEGucTYzo4tHyaWY4PTRetwqAwjQ9zZiHflFNKSbbpBCC4B.u/gu', 'admin', '2026-12-01 08:17:53', 1);
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL

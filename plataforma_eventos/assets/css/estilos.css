@@ -1,0 +1,388 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #222;
+}
+
+.franja {
+    height: 20px;
+    background: #ffcc00;
+}
+
+.navbar {
+    min-height: 85px;
+    padding: 15px 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logos h2 {
+    font-size: 21px;
+    line-height: 20px;
+}
+
+.logos span {
+    display: block;
+    color: #d4b000;
+    font-size: 16px;
+}
+
+.municipalidad {
+    border-left: 1px solid #999;
+    padding-left: 15px;
+    font-size: 12px;
+    color: #287d4c;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #222;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    color: #21834a;
+}
+
+section {
+    padding: 65px 7%;
+    scroll-margin-top: 20px;
+}
+
+.bienal-titulo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.bienal-titulo p {
+    color: #8ebd88;
+    font-size: 30px;
+}
+
+.bienal-titulo h1 {
+    color: #168044;
+    font-size: 55px;
+    font-weight: 900;
+}
+
+.bienal-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.imagen-bienal {
+    width: 40%;
+}
+
+.imagen-bienal img {
+    width: 100%;
+    border-radius: 25px;
+}
+
+.descripcion {
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.seccion h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.evento img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.evento h3 {
+    margin: 12px 0;
+}
+
+.evento p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.evento strong {
+    font-size: 12px;
+}
+
+.reserva-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.reserva-caja {
+    background: #e2e7ec;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+.boton {
+    display: inline-block;
+    background: #198348;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.calendario {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    border: 1px solid #aaa;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contacto {
+    text-align: center;
+}
+
+.contacto p {
+    line-height: 1.8;
+}
+
+.datos-contacto {
+    margin-top: 30px;
+    display: inline-block;
+    background: #777;
+    color: white;
+    padding: 15px 25px;
+    text-align: left;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .bienal-contenido {
+        flex-direction: column;
+    }
+
+    .imagen-bienal {
+        width: 100%;
+    }
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bienal-titulo h1 {
+        font-size: 38px;
+    }
+}
+
+/* TARJETAS DE EVENTOS */
+
+.evento {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    transition: transform 0.3s;
+}
+
+.evento:hover {
+    transform: translateY(-5px);
+}
+
+.evento img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.imagen-vacia {
+    height: 220px;
+    background: #e8eee9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #198348;
+    font-weight: bold;
+}
+
+.evento-info {
+    padding: 20px;
+}
+
+.evento-info h3 {
+    margin: 12px 0;
+    color: #198348;
+    font-size: 21px;
+}
+
+.evento-info p {
+    margin: 9px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.categoria {
+    color: #777;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.entrada {
+    display: inline-block;
+    margin-top: 12px;
+    color: #198348;
+    font-size: 13px;
+}
+
+.disponibilidad {
+    color: #555;
+    font-size: 13px;
+}
+
+.agotado {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.sin-eventos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    background: #f1f5f2;
+    border-radius: 15px;
+}
+
+/* FORMULARIOS DE AUTENTICACION */
+
+.formulario-acceso {
+    width: 90%;
+    max-width: 450px;
+    margin: 70px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.formulario-acceso h1 {
+    text-align: center;
+    color: #198348;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.formulario-acceso h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.formulario-acceso > p {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.formulario-acceso label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.formulario-acceso input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.boton-formulario {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #198348;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-formulario:hover {
+    background: #116537;
+}
+
+.formulario-acceso a {
+    color: #198348;
+    text-decoration: none;
+}
+
+.mensaje-error {
+    background: #ffe1e1;
+    color: #a00000;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.mensaje-exito {
+    background: #dcf5e4;
+    color: #126b35;
+    padding: 12px;
+    border-radius: 7px;
+}
